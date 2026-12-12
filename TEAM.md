@@ -12,10 +12,10 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
-|   1 | ...    | ...  | ...   | 0–4          | Trưởng nhóm |
-|   2 | ...    | ...  | ...   | 4–9          | Giữ guideline |
-|   3 | ...    | ...  | ...   | 9–15         | Giữ sổ ID |
-|   4 | ...    | ...  | ...   | 15–24        | QC (kiêm viết báo cáo & kiểm hướng/kích thước nếu nhóm 4) |
+|   1 | Nguyễn Ngọc Đức   | 2A202603326  | nnduc1520@gmail.com   | 0–4          | Trưởng nhóm |
+|   2 | Trần Trọng Thái | 2A202604065  | trantrongthai.aleri@gmail.com  | 4–9          | Giữ guideline |
+|   3 | Phạm Duy Thanh | 2A202603343 | phamduythanh43@gmail.com | 9–15 | Giữ sổ ID |
+|   4 | Nguyễn Thị Hương Giang | 2A202603233 | nthgiang0511@gmail.com | 15–24     | QC (kiêm viết báo cáo & kiểm hướng/kích thước nếu nhóm 4) |
 
 *(Nếu nhóm 5 hoặc 6 người, thêm dòng 5, 6 và cập nhật cột `Khúc (frame)` đúng theo bảng chia khúc trong `PHOI_HOP.md`.)*
 
