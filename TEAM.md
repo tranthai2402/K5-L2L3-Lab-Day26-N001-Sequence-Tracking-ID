@@ -2,9 +2,9 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm:
-- Lớp / Level:
-- Repo nhóm: `K5-<Level>-DAY26-<TenNhom>-SequenceTrackingID`
+- Tên nhóm: N001
+- Lớp / Level: 2
+- Repo nhóm: `K5-L2L3-Lab-Day26-N001-Sequence-Tracking-ID`
 
 ## Thành viên
 
@@ -21,16 +21,11 @@ Số thứ tự (`STT`) trong bảng này phải khớp với tên tệp cá nh�
 
 ## Cá nhân
 
-Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/team/` theo dạng:
+Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/team/` theo dạng
+`report/team/` + mã số sinh viên + `_` + họ tên không dấu, ví dụ `report/team/20241234_NguyenVanAn.md`.
 
-```text
-report/team/<MSSV>_<HoTen>.md
-```
+### TranTrongThai-2A202604065
 
-Ví dụ: `report/team/20241234_NguyenVanAn.md`.
-
-### <HoVaTen>-<MSSV>
-
-- **STT & khúc phụ trách:** ...
-- **Vai trò & phần việc cụ thể:** ...
-- **Bằng chứng:** `nop_bai/p1/goc/<số>.json`, `nop_bai/p2/goc/<số>.json`, các dòng đã ghi trong `QUYET_DINH.md` / `KIEM_CHEO.md` / `SO_ID.csv`.
+- **STT & khúc phụ trách:** STT 2 — khúc **frame 4–9** (gối frame 4 với người 1, gối frame 9 với người 3).
+- **Vai trò & phần việc cụ thể:** Giữ guideline — đọc `GUIDELINE.md`, chốt các ca khó và ghi vào `QUYET_DINH.md`; gán cuboid khúc 4–9; kiểm chéo khúc của người 3 (frame 9–15) theo vòng tròn và ghi vào `KIEM_CHEO.md`.
+- **Bằng chứng:** `nop_bai/p1/goc/2.json` (bản gốc, 126 khối trong khúc 4–9), `nop_bai/p1/2.json`, các dòng #5 và #6 trong `QUYET_DINH.md`, toàn bộ `KIEM_CHEO.md`.
