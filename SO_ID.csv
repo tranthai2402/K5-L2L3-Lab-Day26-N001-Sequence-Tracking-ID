@@ -3,3 +3,6 @@
 2,Car,"Car tai (15.7,6.1)",0,15,1
 3,Cyclist,"Cyclist tai (29.5,4.2)",0,15,1
 4,Car,"Car tai (31.2,6.0)",0,24,1
+13,Truck,"Truck tai (29.6,0.4)",5,15,2
+14,Van,"Van tai (36.7,3.6)",5,22,2
+15,Pedestrian,"Pedestrian tai (22.9,8.0)",8,20,2
