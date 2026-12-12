@@ -32,6 +32,12 @@ Gán cuboid 3D cho khúc frame 4–9 (gối frame 4 với người 1 và frame 9
   vùng đó có **hai vật tách rời** (khoảng trống 1,15 m có 0 điểm), trong đó vật gần cao 2,34 m nên
   không phải ô tô — cả khối của người 3 (lệch tâm 2,89 m, ôm 25% điểm) lẫn khối của chính tôi
   (chỉ ôm 49% điểm, rộng 1,46 m so với bề rộng thật 2,83 m) đều phải vẽ lại.
+- **Phát hiện thêm ngoài phạm vi vòng kiểm chéo:** Khi rà frame nối 15 → 16, tôi thấy khúc 16–24 chỉ
+  có 8 khối so với 17 khối ở frame 15. Vì cảnh gần như đứng yên (dịch chuyển đo được (−0,06 ; +0,23) m),
+  tôi dịch từng khối frame 15 sang frame 16 và đếm lại điểm: **10 vật vẫn còn ≥ 10 điểm LiDAR mà không
+  có khối**, gồm `Car` 2.843 điểm và `Cyclist` 1.213 điểm ở khoảng 15 m. Đo mật độ theo dải khoảng cách
+  cho thấy khúc này chỉ có 1,1 khối/frame trong bán kính 25 m (ba khúc kia là 10,0 / 14,0 / 8,8) và có
+  14 khối vượt 40 m. Đã ghi thành quyết định #8 và chuyển cho vòng kiểm chéo 3 → 4.
 - **Phase 2 (tracking & `gid`):** Chưa làm — bộ dữ liệu hiện tại chưa có Track và chưa có `gid` nào
   được cấp, nên `nop_bai/p2/2.json` chưa tồn tại.
 

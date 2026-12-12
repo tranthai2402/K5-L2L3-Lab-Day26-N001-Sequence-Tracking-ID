@@ -28,4 +28,4 @@ Mỗi thành viên đồng thời tạo một báo cáo riêng trong `report/tea
 
 - **STT & khúc phụ trách:** STT 2 — khúc **frame 4–9** (gối frame 4 với người 1, gối frame 9 với người 3).
 - **Vai trò & phần việc cụ thể:** Giữ guideline — đọc `GUIDELINE.md`, chốt các ca khó và ghi vào `QUYET_DINH.md`; gán cuboid khúc 4–9; kiểm chéo khúc của người 3 (frame 9–15) theo vòng tròn và ghi vào `KIEM_CHEO.md`.
-- **Bằng chứng:** `nop_bai/p1/goc/2.json` (bản gốc, 126 khối trong khúc 4–9), `nop_bai/p1/2.json`, các dòng #5 và #6 trong `QUYET_DINH.md`, toàn bộ `KIEM_CHEO.md`.
+- **Bằng chứng:** `nop_bai/p1/goc/2.json` (bản gốc, 126 khối trong khúc 4–9), `nop_bai/p1/2.json`, các dòng #5 đến #8 trong `QUYET_DINH.md`, toàn bộ `KIEM_CHEO.md`, và `report/team/group_report.md` (mục 2, 3, 4, 6 — tôi tổng hợp số liệu và viết thay vì để trống).

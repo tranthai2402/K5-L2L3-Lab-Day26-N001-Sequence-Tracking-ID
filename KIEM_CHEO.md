@@ -26,6 +26,14 @@ Vòng kiểm chéo: **người 2 → người 3** (khúc 9–15).
 | P1 | 2 → 3,4 | 12 | 2 × `Pedestrian` ở (24,10 ; 7,90) và (24,10 ; 8,50) | 91 và 104 điểm LiDAR, hai người kia đều gán. Người 2 thiếu. | Chưa — cần bổ sung trên CVAT |
 | P1 | 2 → nội bộ | 9 | `Car` (31,66 ; 6,13) | Khối của mình chỉ ôm **49%** (55/113) điểm của cụm xe, chiều rộng 1,46 m hẹp hơn bề rộng thật 2,83 m. | Chưa — cần nới lại trên CVAT |
 
+## Lỗi của khúc 16–24 (người 2 phát hiện gián tiếp qua frame nối 15 → 16)
+
+| Phase | Cặp | Frame | Vật | Vấn đề | Đã sửa |
+|---|---|---|---|---|---|
+| P1 | (vòng 3→4) | 15→16 | 10 vật còn ≥ 10 điểm ở frame 16 nhưng không có khối | Cảnh đứng yên (dịch chuyển chỉ (−0,06 ; +0,23) m), nên đem từng khối frame 15 dịch sang frame 16 thì 10 vật vẫn còn đủ điểm: `Car` (15,4 ; 6,6) 2.843 điểm, `Cyclist` (13,9 ; 4,3) 1.213 điểm, `Truck` (39,3 ; 0,7) 468 điểm, 5 `Pedestrian` ở 17–19 m, `Pedestrian` (23,4 ; −8,6) 131 điểm, `Car` (28,7 ; 6,9) 126 điểm. Tất cả trong vùng 40 m. | Chờ chủ khúc 4 vẽ lại |
+| P1 | (vòng 3→4) | 16–24 | Mật độ gán lệch hẳn các khúc khác | Trung bình chỉ **1,1** khối/frame nằm trong bán kính 25 m (người 1, 2, 3 là 10,0 / 14,0 / 8,8) và tới **1,6** khối/frame vượt 40 m | Chờ chủ khúc 4 vẽ lại |
+| P1 | (vòng 3→4) | 17–24 | 14 khối vượt 40 m | `GUIDELINE.md` ghi "tối đa 40 m"; xa nhất 49,9 m (frame 17, `Pedestrian`) | Chờ chủ khúc 4 bỏ hoặc thu lại |
+
 ## Kết quả rà tự động toàn khúc
 
 | Khúc được kiểm | Số khối | Khối lơ lửng / ăn đất quá 0,15 m | Vật vượt 40 m | Kết luận |

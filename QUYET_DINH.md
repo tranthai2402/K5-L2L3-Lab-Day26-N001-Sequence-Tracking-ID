@@ -112,3 +112,44 @@ không có nhưng ít nhất hai thành viên khác đều có, và point cloud 
 Ba vật này thuộc frame hiệu chỉnh nên không nằm trong khúc 4–9, nhưng chúng đang làm lệch con số
 đồng thuận. Người 2 cần bổ sung khi mở lại CVAT. Ngoài ra ở frame 12, người 2 còn thiếu `Car` (29,0 ; 6,45)
 — cùng vật đang tranh chấp ở quyết định #6, nên xử lý #6 trước rồi tính lại frame 12.
+
+### #8 — Frame nối 15 → 16: khúc 16–24 hụt vật so với khúc 10–15
+
+**Câu hỏi.** Người 3 gán 17 khối ở frame 15, người 4 gán 8 khối ở frame 16. Có phải các vật đã ra
+khỏi vùng gán, hay người 4 bỏ sót?
+
+**Số liệu đo được.** Cảnh gần như đứng yên: theo dõi một toà nhà cố định, dịch chuyển frame 15 → 16 chỉ
+**(−0,06 ; +0,23) m**. Nhờ vậy có thể dịch từng khối của frame 15 sang frame 16 rồi đếm điểm LiDAR
+trong đúng khối đó. Kết quả: **10 vật vẫn còn ≥ 10 điểm ở frame 16 mà người 4 không gán**:
+
+| Lớp | Vị trí tại frame 16 | Số điểm LiDAR | Bán kính |
+|---|---|---:|---:|
+| `Car` | (15,4 ; 6,6) | 2.843 | 16,8 m |
+| `Cyclist` | (13,9 ; 4,3) | 1.213 | 14,5 m |
+| `Truck` | (39,3 ; 0,7) | 468 | 39,3 m |
+| `Pedestrian` | (16,8 ; −4,8) | 445 | 17,5 m |
+| `Pedestrian` | (16,5 ; −5,5) | 377 | 17,4 m |
+| `Pedestrian` | (16,6 ; −6,9) | 214 | 18,0 m |
+| `Pedestrian` | (16,5 ; −6,2) | 238 | 17,6 m |
+| `Pedestrian` | (16,1 ; −7,8) | 249 | 17,9 m |
+| `Pedestrian` | (23,4 ; −8,6) | 131 | 24,9 m |
+| `Car` | (28,7 ; 6,9) | 126 | 29,5 m |
+
+Tất cả đều nằm trong vùng 40 m nên theo `GUIDELINE.md` phải được gán.
+
+**Nguyên nhân.** Người 4 chỉ gán các vật ở xa. Số khối trung bình mỗi frame nằm trong bán kính 25 m:
+
+| Người | Khúc | Khối/frame | Trong 25 m | 25–40 m | Vượt 40 m |
+|---|---|---:|---:|---:|---:|
+| 1 | 0–4 | 17,0 | 10,0 | 6,6 | 0,4 |
+| 2 | 5–9 | 21,2 | 14,0 | 7,2 | 0,0 |
+| 3 | 10–15 | 17,0 | 8,8 | 8,2 | 0,0 |
+| 4 | 16–24 | 8,1 | **1,1** | 5,4 | **1,6** |
+
+Người 4 còn gán 14 khối vượt 40 m (xa nhất 49,9 m). `GUIDELINE.md` ghi "tối đa 40 m", nên đây là
+vượt giới hạn; đồng thời phần gần lại bị bỏ trống.
+
+**Trạng thái: chưa chốt — cần người 4 vẽ lại khúc 16–24.** Người 4 nên bổ sung các vật trong bán kính
+25 m và bỏ các khối vượt 40 m. Người kiểm chéo vòng 3 → 4 cần ghi việc này vào `KIEM_CHEO.md`.
+Việc vẽ lại phải do chính người 4 làm trên CVAT theo `RULES.md`.
+
