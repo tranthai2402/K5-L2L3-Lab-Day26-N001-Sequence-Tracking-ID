@@ -46,6 +46,17 @@ python3 tools/ghep.py nop_bai/p1/1.json nop_bai/p1/2.json nop_bai/p1/3.json nop_
 
 Nhóm 5–6 người thêm `nop_bai/p1/5.json`, `nop_bai/p1/6.json` theo đúng thứ tự. Lệnh tạo `nhom_p1.zip` (mở bằng **Create from backup** trong CVAT) và `nhom_p1.json`.
 
+### Soát một tệp trước khi ghép (tùy chọn)
+
+`tools/kiem_khuc.py` đọc point cloud thật trong `cvat/d26_nhom_backup.zip` và chỉ ra khối nào còn đáng ngờ, để bạn biết cần mở CVAT xem lại chỗ nào:
+
+```powershell
+python tools/kiem_khuc.py nop_bai/p1/2.json
+python tools/kiem_khuc.py nhom_p1.zip
+```
+
+Công cụ **chỉ đọc và báo cáo**, không tạo và không sửa cuboid/Track nào — mọi thay đổi vẫn phải vẽ tay trên CVAT theo [RULES.md](RULES.md). Nó bỏ qua phần tìm vật bị bỏ sót, vì việc đó phải làm bằng mắt trên cả ba hình chiếu.
+
 - Sửa theo kiểm chéo thì ghi đè tệp ở `nop_bai/p1/<số>.json`, giữ nguyên tệp trong `nop_bai/p1/goc/`.
 - Xử lý từng dòng trong `khac_biet_p1.csv`: hai người liên quan sửa trong CVAT, xuất lại, ghép lại.
 - Chép `nhom_p1.json` thành `nop_bai/p1/nhom.json` (đổi đúng tên thành `nhom.json`, không để tên `nhom_p1.json`).
