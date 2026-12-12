@@ -206,9 +206,14 @@ def ap(tep: Path, doc_ann: dict, items: list[dict], fr: range, n_nguoi: int) -> 
     else:
         print("SO_ID.csv khong co gi moi.")
 
-    con_trong = [k for k, g in gids.items()]
+    da_gan = {k for k, g, it in lo}
+    con_lai = [it for it in trong_khuc(items, fr) if it["key"] not in da_gan]
     print()
-    print(f"Con {len([it for it in trong_khuc(items, fr) if it['key'] not in gids])} vat trong khuc chua co gid.")
+    print(f"Con {len(con_lai)} vat trong khuc chua co gid:")
+    for it in con_lai:
+        fs = sorted(f for f in it["frames"] if f in fr)
+        p = it["frames"][fs[0]]["points"]
+        print(f"    {it['key']:32s} {it['label']:11s} frame {fs[0]:2d}-{fs[-1]:2d}  ({p[0]:+7.1f},{p[1]:+6.1f})")
 
 
 def main() -> None:
