@@ -6,6 +6,7 @@ __pycache__/
 /khac_biet*.csv
 annotations.json
 task.json
+/phieu_gid.csv
 data/manifest.jsonl
 data/pointcloud/
 data/related_images/
