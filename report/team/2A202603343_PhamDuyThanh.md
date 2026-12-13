@@ -68,10 +68,10 @@
 ## 4. Bằng chứng
 
 - Bản gốc cá nhân: `nop_bai/p1/goc/3.json` (135 khối); `nop_bai/p2/goc/3.json` (18 Track).
-- Bản sau sửa: `nop_bai/p1/3.json` (giống bản gốc); `nop_bai/p2/3.json` (giống bản gốc, lỗi `gid` được
+- Bản sau sửa: `nop_bai/p1/3.json`; `nop_bai/p2/3.json` (lỗi `gid` được
   sửa trực tiếp trên task ghép `nop_bai/p2/nhom.json`).
 - Ghi nhận khác: `QUYET_DINH.md` (dòng `3.json` 17/17, #6, #7); `KIEM_CHEO.md` (vòng 2 → 3);
-  `SO_ID.csv` (27 `gid`); commit `ebd8737`, `ef9fd49`, `7de6291`.
+  `SO_ID.csv` (27 `gid`)
 
 ## 5. Tự đánh giá và bài học rút ra
 
