@@ -56,9 +56,30 @@ Phân bố theo frame gối: frame 4 (cặp 1–2) có 27 dòng, frame 9 (cặp 
 | Phase | Số dòng bất đồng ban đầu | Số dòng sau khi xử lý | Loại lỗi gặp nhiều nhất |
 |---|---:|---:|---|
 | Phase 1 (`khac_biet_p1.csv`) | 59 | 59 | Kích thước lệch quá 15% (20 dòng), sau đó là vật chỉ một người gán (32 dòng) |
-| Phase 2 (`khac_biet_p2.csv`) | — | — | Phase 2 chưa chạy: bộ dữ liệu chưa có Track và chưa có `gid` nào được cấp |
+| Phase 2 (`khac_biet_p2.csv`) | 93 | 0 lỗi `gid` trong `nhom.json` | Thiếu `gid` (61 dòng, 58 trong khúc người 2) |
 
-Cần nói rõ: 59 dòng trên **chưa về 0**. Phần lớn đã được giải thích và phân loại nguyên nhân, nhưng
+**Phase 2.** Lần ghép đầu đủ 4 tệp (`tools/ghep.py ... --track`) cho ra `khac_biet_p2.csv` với
+**93 dòng**:
+
+| Loại vấn đề | Số dòng | Chỗ xuất hiện |
+|---|---:|---|
+| Thiếu `gid` | 61 | Người 2: 58 dòng ở frame 5–9 (gồm 7 vật phía sau xe). Người 4: 3 Track ở frame 17–24 |
+| Khác `gid` ở frame gối | 20 | Frame 4 (cặp 1–2): 13 dòng. Frame 9 (cặp 2–3): 7 dòng, trong đó người đi bộ (23,1 ; 7,9) mang `15` / `11` |
+| Chỉ người 2 gán | 9 | Frame 9 (cặp 2–3) |
+| Hướng lệch quá 15° | 3 | Frame 9 (cặp 2–3) |
+
+Chỗ nối frame 15 (cặp 3–4) không có dòng lỗi nào. Nhóm sửa trực tiếp trên task ghép trong CVAT rồi
+lấy kết quả làm `nop_bai/p2/nhom.json`, nên các tệp `nop_bai/p2/1..4.json` vẫn giữ như bản nộp ban
+đầu. Kết quả trong `nhom.json`:
+- **27 Track, 0 Track thiếu `gid`**, mỗi `gid` chỉ một lớp.
+- Gộp `gid` 15 vào 11 và `gid` 20 vào Van 14. Nối `gid` 17 với chiếc `Car` xuất hiện lại ở frame 19–24.
+- Cấp mới `gid` 21–29. Toàn bộ đã ghi vào `SO_ID.csv`, đối chiếu khớp với `nhom.json`.
+
+Còn tồn đọng ở Phase 2: `gid` 5–9 bị đặt Outside từ frame 9–12 trong khúc người 3, nên `nhom.json`
+có 334 khối so với 366 khối của P1 (hụt 32 khối ở frame 10–15). `gid` 28–29 nằm ở x ≈ 49,5 m, vượt
+giới hạn 40 m, đang chờ nhóm chốt.
+
+Cần nói rõ: 59 dòng Phase 1 trên **chưa về 0**. Phần lớn đã được giải thích và phân loại nguyên nhân, nhưng
 việc sửa khối phải do chủ khúc tự làm lại trên CVAT (`RULES.md` không cho dùng công cụ tự động sinh
 hoặc sửa cuboid). Trạng thái từng dòng nằm trong `KIEM_CHEO.md`.
 
@@ -99,6 +120,12 @@ Số liệu Phase 1 sau khi ghép 4 tệp: **366 cuboid**, 0 Track, phủ đủ 
 `Pedestrian`, 69 `Car`, 21 `Cyclist`, 18 `Van`, 11 `Truck`. Số khối trung bình mỗi frame theo khúc:
 người 1 là 17,0 (frame 0–4), người 2 là 21,2 (frame 5–9), người 3 là 17,0 (frame 10–15), người 4 là
 8,1 (frame 16–24).
+
+Số liệu Phase 2 trong `nop_bai/p2/nhom.json`: **27 Track** (19 `Pedestrian`, 4 `Car`, 2 `Cyclist`,
+1 `Van`, 1 `Truck`), **334 khối** hiển thị phủ đủ 25/25 frame, trong đó 14 khối được đánh dấu
+Occluded. Số khối trung bình mỗi frame theo khúc: người 1 là 17,0, người 2 là 21,2, người 3 là 11,7
+(giảm so với 17,0 ở P1 do lỗi Outside nêu ở mục 3), người 4 là 8,1. Sổ `SO_ID.csv` có 27 `gid`
+(1–14, 16–19, 21–29).
 
 ## 6. Nếu làm lại (đề xuất bổ sung guideline)
 
